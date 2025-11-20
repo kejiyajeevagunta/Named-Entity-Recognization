@@ -1,0 +1,39 @@
+<!-- templates/result.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NER Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Analysis Results</h1>
+
+        <p><strong>Input Text:</strong></p>
+        <div class="text-box">{{ text }}</div>
+
+        <h2>Detected Entities</h2>
+        {% if results %}
+            <table>
+                <tr>
+                    <th>Entity</th>
+                    <th>Label</th>
+                    <th>Confidence</th>
+                </tr>
+                {% for item in results %}
+                <tr>
+                    <td>{{ item['word'] }}</td>
+                    <td>{{ item['entity_group'] }}</td>
+                    <td>{{ "%.2f"|format(item['score'] * 100) }}%</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>No entities found.</p>
+        {% endif %}
+
+        <a href="/">Analyze another text</a>
+    </div>
+</body>
+</html>
